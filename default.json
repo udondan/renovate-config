@@ -103,6 +103,12 @@
       "minimumReleaseAge": "0 days"
     },
     {
+      "description": "ghcr.io gives Renovate no release timestamps, so the minimum release age would hold its images back forever (for example the uv image, while its group PRs only update uv in mise). Without a timestamp, the update goes through right away.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Runtime dependencies of an npm package use the build type. release-please only releases for build(deps), chore(deps) stays out of the changelog. Only the root package.json ships.",
       "matchManagers": ["npm", "bun"],
       "matchFileNames": ["package.json"],
