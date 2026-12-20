@@ -87,6 +87,12 @@
       "pinDigests": false
     },
     {
+      "description": "The review gate of review-loop is used by its major tag, so every release reaches all repos without update PRs.",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["udondan/review-loop"],
+      "pinDigests": false
+    },
+    {
       "description": "The fork of codex-review-gate is used by its main branch, like an own action. It has the inputs skip-authors, skip-branches, skip-labels, accept-rebased-reviews and review-request-token, which the upstream tags lack.",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["udondan/codex-review-gate"],
