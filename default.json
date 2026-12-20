@@ -81,15 +81,9 @@
       "pinDigests": false
     },
     {
-      "description": "The reusable workflow of boarding-gate is used by its major tag, so every release reaches all repos without update PRs. It runs the action of its own commit.",
+      "description": "Own actions and reusable workflows are never pinned to a commit SHA. They are used by their major tags, so every release reaches all repos without update PRs.",
       "matchManagers": ["github-actions"],
-      "matchPackageNames": ["udondan/boarding-gate"],
-      "pinDigests": false
-    },
-    {
-      "description": "The review gate of review-loop is used by its major tag, so every release reaches all repos without update PRs.",
-      "matchManagers": ["github-actions"],
-      "matchPackageNames": ["udondan/review-loop"],
+      "matchPackageNames": ["udondan/**"],
       "pinDigests": false
     },
     {
