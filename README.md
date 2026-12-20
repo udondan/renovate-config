@@ -26,9 +26,10 @@ Shared [Renovate](https://docs.renovatebot.com/) config for my repositories.
   packages with `bundleDependencies` (e.g. `aws-cdk-lib`) with `EALLOWREMOTE`
   ([npm/cli#9800](https://github.com/npm/cli/issues/9800))
 - Scans test and example directories too, only `node_modules`, `bower_components` and `vendor` are ignored
-- Pins GitHub Actions to a commit SHA, except the first-party `actions/*` and `github/*` and
-  `udondan/boarding-gate` and `udondan/review-loop`, which are used by their major tags (`@v1`,
-  `@v0`) so every release reaches all repos without update PRs
+- Pins GitHub Actions to a commit SHA, except the first-party `actions/*` and `github/*` and all own
+  actions (`udondan/*`), which are used by their major tags (`@v1`, `@v0`) so every release reaches all
+  repos without update PRs. Renovate doesn't remove a pin that is already there, so write own actions
+  with their tag from the start
 - Pins npm dependencies to exact versions, bumps Cargo.toml ranges
 - Applies all npm rules to Bun repos too: Renovate handles a `package.json` next to a `bun.lock` with its
   `bun` manager, not `npm`
